@@ -194,7 +194,7 @@ const Pricing = () => {
           Ready to Transform Your Habits?
         </h2>
         <p className="mb-6 opacity-90">
-          Join thousands of users who've built lasting habits with HabitFlow AI
+          Join thousands of users who've built lasting habits with Wellness Tracker AI
         </p>
         <Button 
           variant="secondary" 

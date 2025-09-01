@@ -50,7 +50,7 @@ const AuthPage = () => {
           <div className="w-16 h-16 bg-white bg-opacity-20 rounded-full flex items-center justify-center mx-auto mb-4 backdrop-blur-sm">
             <Brain className="w-8 h-8 text-white" />
           </div>
-          <h1 className="text-3xl font-bold text-white mb-2">HabitFlow AI</h1>
+          <h1 className="text-3xl font-bold text-white mb-2">Wellness Tracker AI</h1>
           <p className="text-white text-opacity-90">
             Personalized habit nudges that fit your life
           </p>
@@ -131,7 +131,7 @@ const AuthPage = () => {
           {/* Demo Credentials */}
           <div className="mt-4 p-3 bg-blue-50 border border-blue-200 rounded-lg">
             <p className="text-xs text-blue-800 mb-2">Demo credentials:</p>
-            <p className="text-xs text-blue-600">Email: demo@habitflow.ai</p>
+            <p className="text-xs text-blue-600">Email: emily@wellnesstracker.ai</p>
             <p className="text-xs text-blue-600">Password: demo123</p>
           </div>
 
