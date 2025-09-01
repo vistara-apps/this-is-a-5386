@@ -21,9 +21,9 @@ const Button = ({
   }
   
   const sizes = {
-    sm: 'px-3 py-1.5 text-sm rounded-md',
-    md: 'px-4 py-2 text-sm rounded-md',
-    lg: 'px-6 py-3 text-base rounded-lg'
+    sm: 'px-3 py-2 text-sm rounded-md min-h-[44px] min-w-[44px]',
+    md: 'px-4 py-2.5 text-sm rounded-md min-h-[44px] min-w-[44px]',
+    lg: 'px-6 py-3 text-base rounded-lg min-h-[48px] min-w-[48px]'
   }
   
   const classes = `${baseClasses} ${variants[variant]} ${sizes[size]} ${className}`

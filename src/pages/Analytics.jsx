@@ -39,11 +39,11 @@ const Analytics = () => {
   const chartData = selectedPeriod === 'week' ? weeklyData : monthlyData
 
   return (
-    <div className="space-y-6 animate-fade-in">
+    <div className="space-y-4 lg:space-y-6 animate-fade-in">
       {/* Header */}
       <div>
-        <h1 className="text-2xl font-bold text-text-primary">Analytics</h1>
-        <p className="text-text-secondary">Track your progress and insights</p>
+        <h1 className="text-xl lg:text-2xl font-bold text-text-primary">Analytics</h1>
+        <p className="text-sm lg:text-base text-text-secondary">Track your progress and insights</p>
       </div>
 
       {/* Period Selector */}
@@ -52,7 +52,7 @@ const Analytics = () => {
           <button
             key={period}
             onClick={() => setSelectedPeriod(period)}
-            className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+            className={`px-3 lg:px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
               selectedPeriod === period
                 ? 'bg-primary-500 text-white'
                 : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
@@ -64,7 +64,7 @@ const Analytics = () => {
       </div>
 
       {/* Key Metrics */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
         <StatsCard
           title="Weekly Average"
           value={`${Math.round(chartData.reduce((sum, d) => sum + d.value, 0) / chartData.length)}%`}
@@ -104,7 +104,7 @@ const Analytics = () => {
       </div>
 
       {/* Charts Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-6">
         <ProgressChart
           title={`${selectedPeriod.charAt(0).toUpperCase() + selectedPeriod.slice(1)}ly Progress`}
           data={chartData}
@@ -115,11 +115,11 @@ const Analytics = () => {
           <div className="space-y-3">
             {habitBreakdown.slice(0, 5).map((habit, index) => (
               <div key={habit.name} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
-                <div>
-                  <p className="font-medium text-text-primary">{habit.name}</p>
-                  <p className="text-sm text-text-secondary">{habit.category}</p>
+                <div className="min-w-0 flex-1">
+                  <p className="font-medium text-text-primary truncate">{habit.name}</p>
+                  <p className="text-sm text-text-secondary truncate">{habit.category}</p>
                 </div>
-                <div className="text-right">
+                <div className="text-right ml-2">
                   <p className="font-medium text-text-primary">{habit.streak} days</p>
                   <p className="text-sm text-text-secondary">{habit.completionRate}% rate</p>
                 </div>
@@ -130,13 +130,13 @@ const Analytics = () => {
       </div>
 
       {/* Insights */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-6">
         <Card>
           <h3 className="text-lg font-semibold text-text-primary mb-4">Key Insights</h3>
           <div className="space-y-4">
             <div className="flex items-start gap-3">
-              <div className="w-2 h-2 bg-green-500 rounded-full mt-2"></div>
-              <div>
+              <div className="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+              <div className="min-w-0 flex-1">
                 <p className="font-medium text-text-primary">Strong Morning Routine</p>
                 <p className="text-sm text-text-secondary">
                   Your completion rate is 23% higher before 10 AM
@@ -144,8 +144,8 @@ const Analytics = () => {
               </div>
             </div>
             <div className="flex items-start gap-3">
-              <div className="w-2 h-2 bg-blue-500 rounded-full mt-2"></div>
-              <div>
+              <div className="w-2 h-2 bg-blue-500 rounded-full mt-2 flex-shrink-0"></div>
+              <div className="min-w-0 flex-1">
                 <p className="font-medium text-text-primary">Weekend Challenge</p>
                 <p className="text-sm text-text-secondary">
                   Consider adjusting weekend reminders for better consistency
@@ -153,8 +153,8 @@ const Analytics = () => {
               </div>
             </div>
             <div className="flex items-start gap-3">
-              <div className="w-2 h-2 bg-orange-500 rounded-full mt-2"></div>
-              <div>
+              <div className="w-2 h-2 bg-orange-500 rounded-full mt-2 flex-shrink-0"></div>
+              <div className="min-w-0 flex-1">
                 <p className="font-medium text-text-primary">Mindfulness Growth</p>
                 <p className="text-sm text-text-secondary">
                   Your meditation streak has improved by 200% this month

@@ -21,7 +21,7 @@ const Sidebar = () => {
   const location = useLocation()
 
   return (
-    <div className="w-64 bg-surface shadow-lg border-r border-gray-200">
+    <div className="w-64 bg-surface shadow-lg border-r border-gray-200 h-full">
       <div className="flex flex-col h-full">
         {/* Logo */}
         <div className="flex items-center gap-3 px-6 py-6 border-b border-gray-200">
@@ -29,7 +29,7 @@ const Sidebar = () => {
             <Brain className="w-5 h-5 text-white" />
           </div>
           <div>
-            <h1 className="text-xl font-bold text-text-primary">HabitFlow AI</h1>
+            <h1 className="text-xl font-bold text-text-primary">Wellness Tracker</h1>
             <p className="text-xs text-text-secondary">Smart habit tracking</p>
           </div>
         </div>

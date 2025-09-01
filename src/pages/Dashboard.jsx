@@ -79,13 +79,13 @@ const Dashboard = () => {
   const recentHabits = habits.slice(0, 6)
 
   return (
-    <div className="space-y-6 animate-fade-in">
+    <div className="space-y-4 lg:space-y-6 animate-fade-in">
       {/* Welcome Header */}
-      <div className="bg-gradient-to-r from-primary-500 to-accent-500 rounded-lg p-6 text-white">
-        <h1 className="text-2xl font-bold">
+      <div className="bg-gradient-to-r from-primary-500 to-accent-500 rounded-lg p-4 lg:p-6 text-white">
+        <h1 className="text-xl lg:text-2xl font-bold">
           Welcome back, {user?.name || 'there'}! 👋
         </h1>
-        <p className="opacity-90 mt-1">
+        <p className="opacity-90 mt-1 text-sm lg:text-base">
           Let's make today count with your personalized habit insights.
         </p>
       </div>
@@ -94,12 +94,12 @@ const Dashboard = () => {
       {aiInsight && (
         <Card variant="highlighted" className="animate-slide-up">
           <div className="flex items-start gap-3">
-            <div className="p-2 bg-primary-100 rounded-lg">
+            <div className="p-2 bg-primary-100 rounded-lg flex-shrink-0">
               <Brain className="w-5 h-5 text-primary-600" />
             </div>
-            <div>
+            <div className="min-w-0 flex-1">
               <h3 className="font-medium text-text-primary mb-1">AI Insight</h3>
-              <p className="text-text-secondary">
+              <p className="text-sm lg:text-base text-text-secondary">
                 {loadingInsight ? 'Analyzing your habits...' : aiInsight}
               </p>
             </div>
@@ -108,7 +108,7 @@ const Dashboard = () => {
       )}
 
       {/* Stats Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
         <StatsCard
           title="Active Habits"
           value={stats.activeHabits}
@@ -144,12 +144,12 @@ const Dashboard = () => {
       </div>
 
       {/* Main Content Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 lg:gap-6">
         {/* Today's Habits */}
         <div className="lg:col-span-2 space-y-4">
-          <div className="flex items-center justify-between">
-            <h2 className="text-xl font-semibold text-text-primary">Today's Habits</h2>
-            <Button size="sm" className="gap-2">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <h2 className="text-lg lg:text-xl font-semibold text-text-primary">Today's Habits</h2>
+            <Button size="sm" className="gap-2 w-full sm:w-auto">
               <Plus className="w-4 h-4" />
               Add Habit
             </Button>
@@ -161,7 +161,7 @@ const Dashboard = () => {
                 <Target className="w-12 h-12 mx-auto" />
               </div>
               <h3 className="font-medium text-text-primary mb-2">All done for today! 🎉</h3>
-              <p className="text-text-secondary">
+              <p className="text-sm lg:text-base text-text-secondary">
                 You've completed all your habits. Great work!
               </p>
             </Card>
@@ -190,8 +190,8 @@ const Dashboard = () => {
 
       {/* Recent Activity */}
       <div>
-        <h2 className="text-xl font-semibold text-text-primary mb-4">All Habits</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <h2 className="text-lg lg:text-xl font-semibold text-text-primary mb-4">All Habits</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {recentHabits.map((habit) => (
             <HabitCard
               key={habit.id}

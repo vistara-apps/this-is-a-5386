@@ -9,6 +9,7 @@ const Header = () => {
   const { notifications, markAsRead } = useNotifications()
   const [showNotifications, setShowNotifications] = useState(false)
   const [showProfile, setShowProfile] = useState(false)
+  const [showSearch, setShowSearch] = useState(false)
 
   const unreadCount = notifications.filter(n => !n.read).length
 
@@ -18,10 +19,15 @@ const Header = () => {
   }
 
   return (
-    <header className="bg-surface border-b border-gray-200 px-6 py-4">
+    <header className="bg-surface border-b border-gray-200 px-4 lg:px-6 py-4">
       <div className="flex items-center justify-between">
-        {/* Search */}
-        <div className="flex-1 max-w-lg">
+        {/* App Name - Visible on mobile instead of hamburger */}
+        <div className="lg:hidden">
+          <h1 className="text-lg font-bold text-primary-600">Wellness Tracker</h1>
+        </div>
+
+        {/* Search - Hidden on mobile by default */}
+        <div className={`flex-1 max-w-lg ${showSearch ? 'block' : 'hidden lg:block'}`}>
           <div className="relative">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
             <input
@@ -33,7 +39,15 @@ const Header = () => {
         </div>
 
         {/* Actions */}
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2 lg:gap-4">
+          {/* Mobile Search Toggle */}
+          <button
+            onClick={() => setShowSearch(!showSearch)}
+            className="lg:hidden p-2 text-gray-400 hover:text-gray-600 transition-colors"
+          >
+            <Search className="w-5 h-5" />
+          </button>
+
           {/* Notifications */}
           <div className="relative">
             <button
@@ -49,7 +63,7 @@ const Header = () => {
             </button>
 
             {showNotifications && (
-              <div className="absolute right-0 mt-2 w-80 bg-surface rounded-lg shadow-lg border border-gray-200 z-50">
+              <div className="absolute right-0 mt-2 w-80 max-w-[calc(100vw-2rem)] bg-surface rounded-lg shadow-lg border border-gray-200 z-50">
                 <div className="p-4 border-b border-gray-200">
                   <h3 className="font-medium text-text-primary">Notifications</h3>
                 </div>
@@ -90,13 +104,13 @@ const Header = () => {
               <div className="w-8 h-8 bg-primary-100 rounded-full flex items-center justify-center">
                 <User className="w-4 h-4 text-primary-600" />
               </div>
-              <span className="text-sm font-medium text-text-primary">
+              <span className="hidden lg:block text-sm font-medium text-text-primary">
                 {user?.name || user?.email}
               </span>
             </button>
 
             {showProfile && (
-              <div className="absolute right-0 mt-2 w-64 bg-surface rounded-lg shadow-lg border border-gray-200 z-50">
+              <div className="absolute right-0 mt-2 w-64 max-w-[calc(100vw-2rem)] bg-surface rounded-lg shadow-lg border border-gray-200 z-50">
                 <div className="p-4 border-b border-gray-200">
                   <p className="font-medium text-text-primary">{user?.name}</p>
                   <p className="text-sm text-text-secondary">{user?.email}</p>
